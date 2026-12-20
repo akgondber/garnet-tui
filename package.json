@@ -1,0 +1,50 @@
+{
+	"name": "garnet-tui",
+	"version": "1.0.0",
+	"description": "Split-screen TUI client for Microsoft Garnet and Redis",
+	"repository": "akgondber/garnet-tui",
+	"homepage": "https://github.com/akgondber/garnet-tui",
+	"author": "Rushan Alyautdinov <akgondber@gmail.com>",
+	"bin": {
+		"garnet-tui": "./dist/cli.js",
+		"gtui": "./dist/cli.js"
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"dev": "tsup --watch",
+		"typecheck": "tsc --noEmit",
+		"build": "tsup",
+		"prepublishOnly": "npm run build",
+		"go": "node ./dist/cli.js",
+		"test": "vitest run",
+		"format": "biome format --write",
+		"lintfix": "biome check --write",
+		"lint": "biome check"
+	},
+	"keywords": [
+		"garnet",
+		"redis",
+		"client",
+		"tui",
+		"garnetclient"
+	],
+	"license": "MIT",
+	"type": "module",
+	"dependencies": {
+		"@inkjs/ui": "^2.0.0",
+		"ink": "^8.0.0",
+		"ioredis": "^6.2.0",
+		"react": "^19.3.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"ink-testing-library": "^4.0.0",
+		"tsup": "^9.0.0",
+		"typescript": "^7.1.2",
+		"vitest": "^5.1.2"
+	}
+}
